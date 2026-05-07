@@ -1,0 +1,71 @@
+@startuml
+title 身份信息验证系统适配器模式静态结构图
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+interface CertificateVerifier {
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class OfficialIdCardApi {
+  +officialVerify(name: String, idNumber: String): String
+}
+
+class IdCardVerifierAdapter {
+  -officialIdCardApi: OfficialIdCardApi
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class OfficerCardVerifier {
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class StudentCardVerifier {
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class PassportVerifier {
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class VerificationService {
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class VerificationController {
+  +index(): String
+  +verify(request: VerificationRequest): VerificationResult
+}
+
+class VerificationRequest {
+  -certificateType: String
+  -name: String
+  -certificateNumber: String
+}
+
+class VerificationResult {
+  -success: boolean
+  -certificateType: String
+  -message: String
+  -verifyTime: LocalDateTime
+}
+
+CertificateVerifier <|.. IdCardVerifierAdapter
+CertificateVerifier <|.. OfficerCardVerifier
+CertificateVerifier <|.. StudentCardVerifier
+CertificateVerifier <|.. PassportVerifier
+
+IdCardVerifierAdapter --> OfficialIdCardApi : uses
+VerificationService ..> CertificateVerifier : dispatches to
+VerificationController --> VerificationService : uses
+
+CertificateVerifier ..> VerificationRequest
+CertificateVerifier ..> VerificationResult
+VerificationController ..> VerificationRequest
+VerificationController ..> VerificationResult
+VerificationService ..> VerificationRequest
+VerificationService ..> VerificationResult
+
+@enduml

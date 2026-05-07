@@ -1,0 +1,11 @@
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\controller\VerificationController.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\IdentityVerificationApplication.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\model\VerificationRequest.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\model\VerificationResult.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\official\OfficialIdCardApi.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\service\VerificationService.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\verifier\CertificateVerifier.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\verifier\IdCardVerifierAdapter.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\verifier\OfficerCardVerifier.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\verifier\PassportVerifier.java
+F:\重要文件\软件设计与体系结构\lab3\identity-verification\src\main\java\com\example\identityverification\verifier\StudentCardVerifier.java

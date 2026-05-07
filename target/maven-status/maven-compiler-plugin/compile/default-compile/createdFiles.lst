@@ -1,0 +1,11 @@
+com\example\identityverification\model\VerificationRequest.class
+com\example\identityverification\verifier\StudentCardVerifier.class
+com\example\identityverification\controller\VerificationController.class
+com\example\identityverification\model\VerificationResult.class
+com\example\identityverification\verifier\IdCardVerifierAdapter.class
+com\example\identityverification\verifier\OfficerCardVerifier.class
+com\example\identityverification\IdentityVerificationApplication.class
+com\example\identityverification\verifier\PassportVerifier.class
+com\example\identityverification\official\OfficialIdCardApi.class
+com\example\identityverification\verifier\CertificateVerifier.class
+com\example\identityverification\service\VerificationService.class

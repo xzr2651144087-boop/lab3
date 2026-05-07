@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>身份信息验证系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<main class="page-shell">
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="hero-badge">Software Architecture Lab</span>
+            <h1>身份信息验证系统</h1>
+            <p>基于适配器模式的多证件验证程序</p>
+        </div>
+        <div class="hero-tags">
+            <span>Adapter Pattern</span>
+            <span>Spring Boot</span>
+            <span>Java 17</span>
+            <span>Thymeleaf</span>
+        </div>
+    </section>
+
+    <section class="content-grid">
+        <div class="panel form-panel">
+            <div class="panel-header">
+                <h2>证件验证表单</h2>
+                <p>选择证件类型后输入姓名与证件号码，系统将以统一接口执行模拟验证。</p>
+            </div>
+
+            <form id="verificationForm" class="verification-form">
+                <div class="form-grid">
+                    <label class="field">
+                        <span>证件类型</span>
+                        <select id="certificateType" name="certificateType" required>
+                            <option value="idCard">身份证</option>
+                            <option value="officerCard">军官证</option>
+                            <option value="studentCard">学生证</option>
+                            <option value="passport">护照</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>姓名</span>
+                        <input id="name" name="name" type="text" placeholder="请输入姓名" required>
+                    </label>
+
+                    <label class="field field-full">
+                        <span>证件号码</span>
+                        <input id="certificateNumber" name="certificateNumber" type="text" placeholder="请输入证件号码" required>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button id="submitButton" type="submit">开始验证</button>
+                    <p class="helper-text">
+                        示例：身份证 <code>370102200001011234</code>，军官证 <code>JG202401</code>，
+                        学生证 <code>20240001</code>，护照 <code>E12345678</code>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel result-panel">
+            <div class="panel-header">
+                <h2>验证结果</h2>
+                <p>结果区域会展示统一封装后的状态、证件类型、提示信息与验证时间。</p>
+            </div>
+
+            <div id="resultCard" class="result-card result-empty">
+                <div class="status-row">
+                    <span id="statusBadge" class="status-badge neutral">等待验证</span>
+                    <span id="resultType" class="result-type">请选择证件类型并发起验证</span>
+                </div>
+
+                <dl class="result-list">
+                    <div class="result-item">
+                        <dt>验证状态</dt>
+                        <dd id="resultStatus">尚未提交</dd>
+                    </div>
+                    <div class="result-item">
+                        <dt>证件类型</dt>
+                        <dd id="resultCertificate">-</dd>
+                    </div>
+                    <div class="result-item">
+                        <dt>验证信息</dt>
+                        <dd id="resultMessage">系统将通过统一接口返回模拟验证结果。</dd>
+                    </div>
+                    <div class="result-item">
+                        <dt>验证时间</dt>
+                        <dd id="resultTime">-</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

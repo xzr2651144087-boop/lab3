@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: identity-verification
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
